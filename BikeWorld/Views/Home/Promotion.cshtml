@@ -1,0 +1,223 @@
+﻿@model IEnumerable<BikeWorld.Models.Product>
+
+@{
+    ViewData["Title"] = "Промоции";
+}
+
+<h1 class="page-title">Промоционални велосипеди</h1>
+
+<div class="product-grid">
+
+    @foreach (var item in Model)
+    {
+        <div class="product-card promo-card">
+
+            <div class="promo-badge">
+                ПРОМО
+            </div>
+
+            <div class="product-image">
+                <img src="@item.Image" alt="@item.Name" />
+            </div>
+
+            <div class="product-content">
+
+                <h3>@item.Name</h3>
+
+                <p class="product-info">
+                    <b>Тип:</b> @(item.TypeVelos?.Name ?? "Няма тип")
+                    <b>Марка:</b> @item.Trade <br />
+                    <b>Материал:</b> @item.Material
+                </p>
+
+                <p class="product-desc">
+                    @item.Description
+                </p>
+
+                <div class="product-price">
+                    @item.Price лв.
+                </div>
+
+            </div>
+
+            <div class="product-actions">
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-action="Edit"
+                   asp-route-id="@item.Id"
+                   class="btn btn-light btn-sm">
+                    Редактирай
+                </a>
+
+                <a asp-action="Delete"
+                   asp-route-id="@item.Id"
+                   class="btn btn-danger btn-sm">
+                    Изтрий
+                </a>
+                }
+                
+
+                <form asp-controller="Groceries"
+                      asp-action="CreateBike"
+                      asp-route-bikeId="@item.Id"
+                      method="post">
+
+                    <button type="submit" class="order-btn">
+                        Поръчай
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+    }
+
+</div>
+
+<style>
+
+    /* PAGE TITLE */
+
+    .page-title {
+        text-align: center;
+        font-size: 42px;
+        font-weight: 900;
+        margin-bottom: 30px;
+        color: #1e88b6;
+    }
+
+
+    /* ADD BUTTON */
+
+    .add-btn {
+        background: #1e88b6;
+        color: white;
+        padding: 12px 30px;
+        border-radius: 30px;
+    }
+
+        .add-btn:hover {
+            background: #166a8c;
+        }
+
+
+    /* GRID */
+
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit,minmax(320px,1fr));
+        gap: 35px;
+    }
+
+
+    /* CARD */
+
+    .product-card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        transition: 0.3s;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+    }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+        }
+
+
+    /* PROMO LABEL */
+
+    .promo-badge {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: #1e88b6;
+        color: white;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: bold;
+        z-index: 10;
+    }
+
+
+    /* IMAGE */
+
+    .product-image {
+        height: 230px;
+        overflow: hidden;
+    }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+
+    /* CONTENT */
+
+    .product-content {
+        padding: 20px;
+        flex: 1;
+    }
+
+        .product-content h3 {
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+    .product-info {
+        color: #555;
+        font-size: 15px;
+    }
+
+    .product-desc {
+        font-size: 14px;
+        color: #777;
+        margin-top: 10px;
+    }
+
+
+    /* PRICE */
+
+    .product-price {
+        font-size: 24px;
+        font-weight: 900;
+        color: #1e88b6;
+        margin-top: 15px;
+    }
+
+
+    /* ACTIONS */
+
+    .product-actions {
+        padding: 15px;
+        border-top: 1px solid #eee;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+    }
+
+
+    /* ORDER BUTTON */
+
+    .order-btn {
+        background: black;
+        color: white;
+        border: none;
+        padding: 8px 20px;
+        border-radius: 20px;
+    }
+
+        .order-btn:hover {
+            background: #333;
+        }
+
+</style>

@@ -1,0 +1,26 @@
+
+.footer-custom {
+    background: #f8f9fa;
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid #ddd;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: white;
+}

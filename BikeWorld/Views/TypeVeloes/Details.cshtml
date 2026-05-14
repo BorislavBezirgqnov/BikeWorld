@@ -1,0 +1,142 @@
+﻿@model BikeWorld.Models.TypeVelo
+
+@{
+    ViewData["Title"] = "Детайли за вид";
+}
+
+<h1 class="details-title">Детайли за вид велосипед</h1>
+
+<div class="details-container">
+
+    <div class="details-info">
+
+        <h2 class="type-name">
+            🚲 @Model.Name
+        </h2>
+
+        <p class="type-description">
+            @Model.Description
+        </p>
+
+        <div class="date-box">
+            📅 Създаден на:
+            <span>@Model.DateRegOn.ToShortDateString()</span>
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="details-actions">
+          
+                <a asp-action="Edit"
+               asp-route-id="@Model.Id"
+               class="edit-btn">
+                ✏ Редактирай
+            </a>
+            
+
+            <a asp-action="Index"
+               class="back-btn">
+                ⬅ Назад
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<style>
+
+    /* ===== TITLE ===== */
+
+    .details-title {
+        text-align: center;
+        font-size: 42px;
+        font-weight: 900;
+        margin-bottom: 40px;
+        color: #1e88b6;
+    }
+
+    /* ===== CONTAINER ===== */
+
+    .details-container {
+        max-width: 800px;
+        margin: auto;
+        background: white;
+        padding: 40px;
+        border-radius: 22px;
+        box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+        transition: .3s;
+    }
+
+        .details-container:hover {
+            transform: translateY(-4px);
+        }
+
+    /* ===== INFO ===== */
+
+    .type-name {
+        font-size: 30px;
+        font-weight: 900;
+        margin-bottom: 20px;
+    }
+
+    .type-description {
+        font-size: 17px;
+        color: #555;
+        line-height: 1.6;
+        margin-bottom: 25px;
+    }
+
+    /* ===== DATE ===== */
+
+    .date-box {
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+        .date-box span {
+            color: #1e88b6;
+        }
+
+    /* ===== ACTIONS ===== */
+
+    .details-actions {
+        margin-top: 35px;
+        display: flex;
+        gap: 15px;
+    }
+
+    /* BUTTONS */
+
+    .edit-btn {
+        background: #ffc107;
+        color: black;
+        padding: 12px 24px;
+        border-radius: 25px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .back-btn {
+        background: #6c757d;
+        color: white;
+        padding: 12px 24px;
+        border-radius: 25px;
+        text-decoration: none;
+    }
+
+    /* ===== MOBILE ===== */
+
+    @@media(max-width:900px) {
+
+        .details-container {
+            padding: 25px;
+        }
+
+        .details-title {
+            font-size: 32px;
+        }
+    }
+</style>

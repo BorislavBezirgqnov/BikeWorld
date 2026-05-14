@@ -1,0 +1,151 @@
+﻿@{
+    ViewData["Title"] = "Начало";
+}
+
+<section class="hero">
+
+    <div class="hero-text">
+        <h2>Старт на сезона с</h2>
+        <h1>ВЕЛО СВЯТ</h1>
+
+        <div class="discount">Големи отстъпки</div>
+
+        <a asp-controller="Home" asp-action="Promotion" class="btn">
+            ВИЖ ОФЕРТИТЕ
+        </a>
+    </div>
+
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1571068316344-75bc76f77890">
+    </div>
+
+</section>
+
+
+<section class="features">
+
+    <div class="feature">
+        <img src="https://cdn-icons-png.flaticon.com/512/1048/1048315.png">
+        <h3>Безплатна доставка</h3>
+        <p>при покупка над 50€</p>
+    </div>
+
+    <div class="feature">
+        <img src="https://cdn-icons-png.flaticon.com/512/484/484167.png">
+        <h3>Физически магазини</h3>
+        <p>13 локации</p>
+    </div>
+
+    <div class="feature">
+        <img src="https://cdn-icons-png.flaticon.com/512/597/597177.png">
+        <h3>Право на връщане</h3>
+        <p>до 30 дни</p>
+    </div>
+
+    <div class="feature">
+        <img src="https://cdn-icons-png.flaticon.com/512/3064/3064197.png">
+        <h3>Drag Guard</h3>
+        <p>застраховка</p>
+    </div>
+
+</section>
+
+
+<section class="promo">
+
+    <h2>Добре дошли във Вело Свят</h2>
+
+    <p>
+        Вело Свят е онлайн магазин, създаден за всички любители на колоезденето.
+        Независимо дали търсите градски велосипед, планинско предизвикателство
+        или спортна скорост – тук ще откриете най-доброто оборудване.
+    </p>
+
+    <p>
+        Нашата мисия е да направим карането на велосипед по-достъпно,
+        безопасно и приятно за всеки.
+    </p>
+
+</section>
+
+<section class="promo">
+
+    <h2>Готов ли си за следващото приключение?</h2>
+    <p>Избери своя нов велосипед още днес 🚴</p>
+    <a asp-controller="Products" asp-action="Index" class="promo-btn">
+        Разгледай велосипедите
+    </a>
+
+</section>
+
+<style>
+  
+    .hero {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 60px;
+        background: linear-gradient(to bottom,#e7eef4,#1e88b6);
+        color: white;
+        border-radius: 20px 20px 0 0;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .hero-text h1 {
+        font-size: 70px;
+        font-weight: 900;
+    }
+
+    .discount {
+        background: #2fa3d5;
+        padding: 10px 20px;
+        font-size: 24px;
+        margin: 15px 0;
+        display: inline-block;
+    }
+
+    .btn {
+        background: black;
+        color: white;
+        padding: 15px 35px;
+        border-radius: 40px;
+        text-decoration: none;
+    }
+
+    .hero-image img {
+        width: 450px;
+        border-radius: 10px;
+    }
+
+    .features {
+        display: flex;
+        justify-content: space-around;
+        background: #f4f6f9;
+        text-align: center;
+        padding: 60px;
+        border-radius: 20px;
+        margin-bottom: 60px;
+    }
+
+    .feature img {
+        width: 50px;
+        margin-bottom: 10px;
+    }
+
+    .promo {
+        background: #f4f6f9;
+        text-align: center;
+        padding: 60px;
+        border-radius: 20px;
+        margin-bottom: 60px;
+    }
+
+    .promo-btn {
+        background: #1e88b6;
+        color: white;
+        padding: 12px 30px;
+        border-radius: 30px;
+        text-decoration: none;
+    }
+</style>
