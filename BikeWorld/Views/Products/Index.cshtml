@@ -5,9 +5,13 @@
 <h1 class="page-title">Нашите велосипеди</h1>
 
 <p class="text-center mb-5">
-    <a asp-action="Create" class="btn add-btn">
+    @if (User.IsInRole("Admin"))
+    {
+         <a asp-action="Create" class="btn add-btn">
         + Добави нов велосипед
     </a>
+    }
+   
 </p>
 
 <div class="product-grid">
@@ -74,134 +78,3 @@
     }
 
 </div>
-
-
-
-<style>
-
-    /* PAGE TITLE */
-
-    .page-title {
-        text-align: center;
-        font-size: 42px;
-        font-weight: 900;
-        margin-bottom: 30px;
-        color: #1e88b6;
-    }
-
-
-    /* ADD BUTTON */
-
-    .add-btn {
-        background: #1e88b6;
-        color: white;
-        padding: 12px 30px;
-        border-radius: 30px;
-    }
-
-        .add-btn:hover {
-            background: #166a8c;
-        }
-
-
-    /* GRID */
-
-    .product-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit,minmax(320px,1fr));
-        gap: 35px;
-    }
-
-
-    /* CARD */
-
-    .product-card {
-        background: white;
-        border-radius: 20px;
-        overflow: hidden;
-        box-shadow: 0 10px 25px rgba(0,0,0,0.12);
-        transition: 0.3s;
-        display: flex;
-        flex-direction: column;
-    }
-
-        .product-card:hover {
-            transform: translateY(-8px);
-        }
-
-
-    /* IMAGE */
-
-    .product-image {
-        height: 230px;
-        overflow: hidden;
-    }
-
-        .product-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-
-    /* CONTENT */
-
-    .product-content {
-        padding: 20px;
-        flex: 1;
-    }
-
-        .product-content h3 {
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
-
-    .product-info {
-        color: #555;
-        font-size: 15px;
-    }
-
-    .product-desc {
-        font-size: 14px;
-        color: #777;
-        margin-top: 10px;
-    }
-
-
-    /* PRICE */
-
-    .product-price {
-        font-size: 24px;
-        font-weight: 900;
-        color: #1e88b6;
-        margin-top: 15px;
-    }
-
-
-    /* ACTIONS */
-
-    .product-actions {
-        padding: 15px;
-        border-top: 1px solid #eee;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        justify-content: center;
-    }
-
-
-    /* ORDER BUTTON */
-
-    .order-btn {
-        background: black;
-        color: white;
-        border: none;
-        padding: 8px 20px;
-        border-radius: 20px;
-    }
-
-        .order-btn:hover {
-            background: #333;
-        }
-
-</style>

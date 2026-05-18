@@ -2,14 +2,11 @@
     ViewData["Title"] = "За нас";
 }
 
-<!-- HERO -->
 <section class="about-hero">
     <h1>За Вело Свят</h1>
     <p>История, страст и движение напред 🚴</p>
 </section>
 
-
-<!-- ABOUT -->
 <section class="about-content">
 
     <div class="about-text">
@@ -35,8 +32,6 @@
 
 </section>
 
-
-<!-- HISTORY -->
 <section class="history">
 
     <h2>Нашата история</h2>
@@ -67,8 +62,6 @@
 
 </section>
 
-
-<!-- STATS -->
 <section class="stats">
 
     <div class="stat">
@@ -93,8 +86,6 @@
 
 </section>
 
-
-<!-- MISSION -->
 <section class="mission">
     <h2>Нашата мисия</h2>
     <p>
@@ -103,128 +94,3 @@
         отлично обслужване и истинско отношение към клиента.
     </p>
 </section>
-
-
-<style>
-
-    /* HERO */
-
-    .about-hero {
-        background: linear-gradient(135deg,#1e88b6,#0f4c75);
-        color: white;
-        text-align: center;
-        padding: 80px 20px;
-        border-radius: 20px;
-        margin-bottom: 60px;
-    }
-
-        .about-hero h1 {
-            font-size: 50px;
-            font-weight: 900;
-        }
-
-
-    /* ABOUT */
-
-    .about-content {
-        display: flex;
-        align-items: center;
-        gap: 40px;
-        margin-bottom: 70px;
-    }
-
-    .about-text {
-        flex: 1;
-        font-size: 18px;
-        color: #333;
-    }
-
-    .about-image img {
-        width: 450px;
-        border-radius: 20px;
-        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-    }
-
-
-    /* HISTORY */
-
-    .history {
-        background: #f4f6f9;
-        padding: 60px;
-        border-radius: 20px;
-        margin-bottom: 70px;
-        text-align: center;
-    }
-
-    .timeline {
-        display: flex;
-        justify-content: space-around;
-        flex-wrap: wrap;
-        gap: 30px;
-        margin-top: 30px;
-    }
-
-    .timeline-item {
-        background: white;
-        padding: 25px;
-        border-radius: 15px;
-        width: 220px;
-        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-    }
-
-        .timeline-item h3 {
-            color: #1e88b6;
-            margin-bottom: 10px;
-        }
-
-
-    /* STATS */
-
-    .stats {
-        display: flex;
-        justify-content: space-around;
-        background: #eef3f7;
-        padding: 60px;
-        border-radius: 20px;
-        margin-bottom: 70px;
-        text-align: center;
-    }
-
-    .stat h2 {
-        font-size: 40px;
-        color: #1e88b6;
-        font-weight: 900;
-    }
-
-
-    /* MISSION */
-
-    .mission {
-        text-align: center;
-        background: #f4f6f9;
-        padding: 60px;
-        border-radius: 20px;
-        margin-bottom: 60px;
-    }
-
-
-    /* RESPONSIVE */
-
-    @@media(max - width:900px) {
-        .about-content
-
-    {
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .about-image img {
-        width: 100%;
-    }
-
-    .stats {
-        flex-direction: column;
-        gap: 30px;
-    }
-
-    }</style>

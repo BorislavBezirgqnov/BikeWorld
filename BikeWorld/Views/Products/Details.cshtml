@@ -8,13 +8,10 @@
 
 <div class="details-container">
 
-    <!-- IMAGE -->
     <div class="details-image">
         <img src="@Model.Image" alt="@Model.Name" />
     </div>
 
-
-    <!-- INFO -->
     <div class="details-info">
 
         <h2 class="bike-name">@Model.Name</h2>
@@ -39,7 +36,6 @@
             Наличност: @Model.Quantity бр.
         </p>
 
-        <!-- ACTIONS -->
         <div class="details-actions">
 
             <form asp-controller="Groceries"
@@ -68,122 +64,3 @@
     </div>
 
 </div>
-
-
-
-<style>
-
-    /* TITLE */
-
-    .details-title {
-        text-align: center;
-        font-size: 40px;
-        font-weight: 900;
-        margin-bottom: 40px;
-        color: #1e88b6;
-    }
-
-
-    /* CONTAINER */
-
-    .details-container {
-        display: flex;
-        gap: 50px;
-        background: white;
-        padding: 40px;
-        border-radius: 20px;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.12);
-    }
-
-
-    /* IMAGE */
-
-    .details-image {
-        flex: 1;
-    }
-
-        .details-image img {
-            width: 100%;
-            border-radius: 20px;
-            object-fit: cover;
-        }
-
-
-    /* INFO */
-
-    .details-info {
-        flex: 1;
-    }
-
-    .bike-name {
-        font-weight: 900;
-        margin-bottom: 15px;
-    }
-
-    .bike-type {
-        font-size: 18px;
-        color: #1e88b6;
-    }
-
-    .bike-description {
-        margin-top: 20px;
-        color: #555;
-        font-size: 16px;
-    }
-
-
-    /* PRICE */
-
-    .price-box {
-        margin-top: 25px;
-        font-size: 28px;
-        font-weight: 900;
-    }
-
-        .price-box span {
-            color: #1e88b6;
-        }
-
-
-    /* STOCK */
-
-    .stock {
-        margin-top: 10px;
-        color: green;
-        font-weight: 600;
-    }
-
-
-    /* ACTIONS */
-
-    .details-actions {
-        margin-top: 30px;
-        display: flex;
-        gap: 15px;
-        flex-wrap: wrap;
-    }
-
-    .order-btn {
-        background: black;
-        color: white;
-        border: none;
-        padding: 12px 30px;
-        border-radius: 30px;
-        font-size: 16px;
-    }
-
-        .order-btn:hover {
-            background: #333;
-        }
-
-
-    /* RESPONSIVE */
-
-    @@media(max - width:900px) {
-        .details-container
-
-    {
-        flex-direction: column;
-    }
-
-    }</style>

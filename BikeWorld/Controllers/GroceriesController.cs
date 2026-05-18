@@ -12,14 +12,14 @@ using Microsoft.AspNetCore.Authorization;
 
 namespace BikeWorld.Controllers
 {
-      [Authorize]
+    [Authorize]
     public class GroceriesController : Controller
     {
         private readonly ApplicationDbContext _context;
         private readonly UserManager<Client> _usermanager;
 
         public GroceriesController(ApplicationDbContext context,
-            UserManager<Client>usermanager)
+            UserManager<Client> usermanager)
         {
             _context = context;
             _usermanager = usermanager;
@@ -88,8 +88,8 @@ namespace BikeWorld.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("ProductId,Quantity")] Grocery grocery)
         {
-                grocery.ClientId = _usermanager.GetUserId(User);
-                grocery.DateRegOn = DateTime.Now;
+            grocery.ClientId = _usermanager.GetUserId(User);
+            grocery.DateRegOn = DateTime.Now;
             if (ModelState.IsValid)
             {
                 _context.Add(grocery);
